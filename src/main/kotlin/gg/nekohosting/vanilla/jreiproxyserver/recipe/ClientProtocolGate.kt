@@ -7,7 +7,6 @@ import io.papermc.paper.configuration.GlobalConfiguration
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import org.bukkit.plugin.messaging.PluginMessageListener
-import org.spigotmc.SpigotConfig
 import java.nio.ByteBuffer
 import java.nio.charset.CodingErrorAction
 import java.nio.charset.StandardCharsets
@@ -34,7 +33,9 @@ class ClientProtocolGate(private val plugin: JReiProxyServer) : PluginMessageLis
     }
 
     fun clientProtocol(player: Player): Int? {
-        val proxied = GlobalConfiguration.get().proxies.velocity.enabled || SpigotConfig.bungee
+        // 26.4 merged spigot.yml into paper-global.yml, so BungeeCord forwarding is under proxies there too.
+        val proxies = GlobalConfiguration.get().proxies
+        val proxied = proxies.velocity.enabled || proxies.bungeeCord.enabled
         val mode = resolveProtocolMode(plugin.pluginConfig.clientProtocolMode, proxied)
         return clientProtocolForSync(
             mode,

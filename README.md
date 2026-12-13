@@ -10,7 +10,7 @@ This plugin sends them the way a mod loader would. No client mod, no mod loader 
 
 ## Requirements
 
-- Paper, Purpur, Folia or a fork on Minecraft 26.3. The plugin is compiled against that version's server internals and will not load on another.
+- Paper, Purpur, Folia or a fork on Minecraft 26.4. The plugin is compiled against that version's server internals and will not load on another.
 - A Fabric or NeoForge client with JEI or REI, as your players already have. Fabric clients need Minecraft 1.21.10 or newer — Fabric API's recipe-sync channel does not exist below that.
 
 ## What it does
@@ -27,7 +27,7 @@ JEI builds its list the moment the server's own recipe packet arrives, which is 
 
 ## Versioning
 
-The version is the Minecraft version this is built for, plus a plugin revision. The jar is compiled against that version's server internals and will not load on another, so the version number is also the server compatibility statement. Client recipe sync supports native 26.3 and Fabric or NeoForge 1.21.10 (protocol 773) through a translating proxy.
+The version is the Minecraft version this is built for, plus a plugin revision. The jar is compiled against that version's server internals and will not load on another, so the version number is also the server compatibility statement. Client recipe sync supports native 26.4 and Fabric or NeoForge 1.21.10 (protocol 773) through a translating proxy.
 
 ## Commands
 
@@ -86,7 +86,7 @@ Tested on an actual Folia server: the code follows Folia's threading rules and r
 
 Sending the whole recipe book makes the vanilla recipe book list everything as known. Nothing is unlocked server-side and it is not an exploit — the server still checks what a player knows when they click a recipe. REI clients using display sync do not need this recipe-book workaround.
 
-Recipes carry numeric registry ids that change with Minecraft versions. The plugin checks the original client protocol before every sync, including manual resyncs and datapack reloads. Native 26.3 clients receive the server payloads. Fabric and NeoForge 1.21.10 clients (protocol 773) receive older item ids and serializers for shaped and shapeless crafting, compatible special crafting, smithing transforms, smelting, blasting, smoking, campfire cooking, and stonecutting on their loader's channel, plus compatible REI displays on REI's channel. The 1.21.10 encoder uses the ViaBackwards 5.12.3 item stand-ins for newer items: for example, a white cushion appears as a white carpet with the name White Cushion. Recipe ingredient holder sets can carry only the stand-in ID, while result stacks and REI displays also carry the original name and a signed identity marker. Recipes with untranslatable result components or serializers are omitted from the older payload. Minecraft 1.21.10 has no brewing recipe type in this loader packet, so 26.3 brewing recipes cannot be included there. Native clients still receive them. Other client versions are skipped until an encoder exists for their protocol.
+Recipes carry numeric registry ids that change with Minecraft versions. The plugin checks the original client protocol before every sync, including manual resyncs and datapack reloads. Native 26.4 clients receive the server payloads. Fabric and NeoForge 1.21.10 clients (protocol 773) receive older item ids and serializers for shaped and shapeless crafting, compatible special crafting, smithing transforms, smelting, blasting, smoking, campfire cooking, and stonecutting on their loader's channel, plus compatible REI displays on REI's channel. The 1.21.10 encoder uses the ViaBackwards 5.12.3 item stand-ins for items added up to 26.3; a recipe that uses an item added in 26.4 is left out of the older payload until those stand-ins are added. For example, a white cushion appears as a white carpet with the name White Cushion. Recipe ingredient holder sets can carry only the stand-in ID, while result stacks and REI displays also carry the original name and a signed identity marker. Recipes with untranslatable result components or serializers are omitted from the older payload. Minecraft 1.21.10 has no brewing recipe type in this loader packet, so brewing recipes cannot be included there. Native clients still receive them. Other client versions are skipped until an encoder exists for their protocol.
 
 On a Velocity or Bungee backend, `recipe-sync.client-protocol-mode: auto` reads the original client version from ViaVersion's `vv:proxy_details` message. Keep `send-player-details: true` in ViaVersion on the proxy. If that message is absent or arrives late, sync is skipped until it arrives; native-version players may use `/jei` to retry. Set the mode to `proxy` if the proxy forwarding setting is not detected. A backend cannot infer the original client version from Paper's connection protocol after proxy-side translation; do not use `direct` behind a translating proxy. REI's globally advertised cheat channels may still cause an unsupported client version to wait for display sync.
 

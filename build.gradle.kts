@@ -7,7 +7,7 @@ plugins {
 
 group = "gg.nekohosting.vanilla"
 // Release version; the compile-time server dependency is declared separately below.
-version = "26.3.0"
+version = "26.4.0"
 
 repositories {
     mavenCentral()
@@ -19,7 +19,7 @@ repositories {
 dependencies {
     // Mojang-mapped Paper server. The recipe payloads JEI and REI read are NMS-encoded, so this
     // plugin needs the server internals, not just the Bukkit API.
-    paperweight.paperDevBundle("26.3.build.272-stable")
+    paperweight.paperDevBundle("26.4.build.65-alpha")
     implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
     testImplementation(kotlin("test-junit5"))
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -50,7 +50,7 @@ tasks {
     }
 
     runServer {
-        minecraftVersion("26.3")
+        minecraftVersion("26.4")
     }
 
     processResources {
